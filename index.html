@@ -39,7 +39,7 @@
             <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
             <li class="nav-item"><a class="nav-link" href="#about">About Me</a></li>
             <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
-            <li class="nav-item"><a class="nav-link" href="#tools">Tools</a></li>
+            <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
             <li class="nav-item"><a class="nav-link" href="#social-media">Social Media</a></li>
             <li class="nav-item d-lg-none">
               <a class="nav-link" href="resume.pdf" target="_blank" rel="noopener">My Resume</a>
@@ -61,7 +61,9 @@
           </div>
           <div class="col-lg-6">
             <h1 class="hero__title"><span class="accent d-block">Hi,</span> I am Allen Dylan Antony</h1>
-            <p class="hero__subtitle">Bachelor of Business Information Systems</p>
+            <p class="hero__subtitle">
+              Software engineer building the self-service kiosks customers use in Indomaret stores
+            </p>
           </div>
         </div>
       </div>
@@ -78,14 +80,18 @@
           <div class="col-lg-8">
             <h3 class="about__role"><span class="accent">Software</span> Engineer</h3>
             <p>
-              My name is Allen Dylan Antony. A fresh graduate of University of Wollongong Singapore taking Bachelor of
-              Business Information Systems. I am a web development enthusiast who loves exploring on-going trend of
-              tools in IT industry. Moreover, I am passionate in learning new tools that are currently are needed in the
-              industry.
+              I build software that shoppers use for everyday errands. At Indomaret, one of Indonesia's largest
+              convenience store chains, I develop the in-store self-service kiosk: parcel delivery, bill payments,
+              prepaid top-ups and train tickets. I work mainly in VB.NET, C# and MySQL, and I am now building the
+              kiosk's Android version with Kotlin and Jetpack Compose.
             </p>
             <p>
-              Feel free to contact me on the social media provided below. Additionally, my resume is available for view
-              by clicking the button on the top right-hand corner!
+              My degree in Business Information Systems from the University of Wollongong, completed in Singapore,
+              taught me to start with the business problem and then write the code. I like turning a messy operational
+              need into a screen that a first-time customer can follow.
+            </p>
+            <p>
+              Want to work together? Reach me through the social links below, or open my resume from the menu.
             </p>
           </div>
         </div>
@@ -101,22 +107,51 @@
           <div class="info-card__body">
             <h3 class="info-card__title">INDOMARET GROUP</h3>
             <h4 class="info-card__subtitle">Information Technology Supervisor</h4>
-            <p>April 2024 - Present</p>
-            <p>
-              Developed a package delivery service (Indopaket) integrated in the store self-service system (IKIOSK)
-              using Visual Basic .NET and MySQL.
-            </p>
-            <p>
-              Maintained and modified services such as prepaid phone, train ticketing, and payment points in the store
-              self-service system (IKIOSK) using Visual Basic .NET and MySQL.
-            </p>
+            <p>April 2024 - Present, promoted from IT Specialist</p>
+            <ul class="detail-list">
+              <li>
+                <strong>Android self-service kiosk (in development):</strong> building the Android version of the
+                in-store kiosk (IKIOSK) with Kotlin and Jetpack Compose, bringing a Windows desktop product to a
+                touch-first platform.
+              </li>
+              <li>
+                <strong>Kiosk redesign:</strong> reworked the IKIOSK interface for portrait touchscreens while keeping
+                the landscape layout running from the same codebase.
+              </li>
+              <li>
+                <strong>Indopaket parcel service:</strong> developed the package delivery service inside IKIOSK using
+                VB.NET and MySQL.
+              </li>
+              <li>
+                <strong>Payments and ticketing:</strong> maintain and extend prepaid phone, train ticket and payment
+                point services.
+              </li>
+            </ul>
             <h4 class="info-card__subtitle">Tools</h4>
             <ul class="tag-list">
-              <li>VB. NET</li>
+              <li>Kotlin</li>
+              <li>Jetpack Compose</li>
+              <li>VB.NET</li>
+              <li>C#</li>
+              <li>MySQL</li>
+              <li>Figma</li>
               <li>Git</li>
               <li>SourceTree</li>
-              <li>.NET (C#)</li>
-              <li>MySQL</li>
+            </ul>
+          </div>
+        </article>
+        <article class="info-card info-card--text">
+          <div class="info-card__body">
+            <h3 class="info-card__title">SIM GUITAR CLUB</h3>
+            <h4 class="info-card__subtitle">Concert Master, Executive Committee</h4>
+            <p>March 2022 - April 2023</p>
+            <ul class="detail-list">
+              <li>Planned and managed the club's annual production, which sold 253 tickets.</li>
+              <li>Organized workshops, practices and outings for members with the committee.</li>
+              <li>
+                Received a Silver Award for Behind the Strings VIII: Sgraffito, and an Impact Award for contribution
+                to the SIM student community.
+              </li>
             </ul>
           </div>
         </article>
@@ -166,21 +201,21 @@
             alt="Home page of the Warehouse Management System website"
           />
           <div class="project-card__body">
-            <p class="project-card__date">Created on: September 2023</p>
+            <p class="project-card__date">Final year project, April 2023 - September 2023</p>
             <p>
-              A project that builds a warehouse management system using Microservice architecture with Apache Kafka.
-              This project focuses on how each microservices interacts to perform some warehouse activities.
-              Additionally, this project detect each microservice's performances by measuring the number of request
-              coming in, average time taken for response and the availability of each microservices. Moreover, the
-              project is built on a real-time basis in order to improve reliability of both warehouse and monitoring
-              system.
+              A warehouse management system built from microservices that communicate through Apache Kafka, paired with
+              a real-time monitoring service. The monitor tracks each microservice's request count, average response
+              time and availability, so a failing service is visible while it happens. I was involved from flow
+              discovery through development to deployment.
             </p>
             <h4 class="project-card__subtitle">Tools</h4>
             <ul class="tag-list justify-content-center">
-              <li>NodeJS</li>
-              <li>KafkaJS</li>
-              <li>MongoDB - Mongoose(ODM)</li>
-              <li>WebSocket (Real-time Monitoring)</li>
+              <li>Node.js</li>
+              <li>Apache Kafka (KafkaJS)</li>
+              <li>MongoDB (Mongoose)</li>
+              <li>WebSocket</li>
+              <li>Docker</li>
+              <li>Bootstrap</li>
             </ul>
             <a class="btn btn-primary mt-4" href="https://chuannigel.wixsite.com/my-site-1">Website</a>
           </div>
@@ -188,20 +223,95 @@
       </div>
     </section>
 
-    <!-- Tools -->
-    <section id="tools">
+    <!-- Skills -->
+    <section id="skills">
       <div class="container">
-        <h2 class="section-title"><span class="accent">My</span> Tools</h2>
-        <ul class="tool-list">
-          <li><img class="icon-circle" src="img/java.png" alt="Java" /></li>
-          <li><img class="icon-circle" src="img/html.png" alt="HTML5" /></li>
-          <li><img class="icon-circle" src="img/css.png" alt="CSS3" /></li>
-          <li><img class="icon-circle" src="img/js.png" alt="JavaScript" /></li>
-          <li><img class="icon-circle" src="img/php.png" alt="PHP" /></li>
-          <li><img class="icon-circle" src="img/Csharp_Logo.png" alt="C#" /></li>
-          <li><img class="icon-circle" src="img/VB.NET_Logo.png" alt="VB.NET" /></li>
-          <li><img class="icon-circle icon-circle--contain" src="img/MySQL.png" alt="MySQL" /></li>
+        <h2 class="section-title"><span class="accent">My</span> Skills</h2>
+
+        <h3 class="skills__heading">What I use at work</h3>
+        <ul class="core-list">
+          <li><img class="icon-circle" src="img/VB.NET_Logo.png" alt="" />VB.NET</li>
+          <li><img class="icon-circle" src="img/Csharp_Logo.png" alt="" />C#</li>
+          <li><img class="icon-circle icon-circle--contain" src="img/kotlin.svg" alt="" />Kotlin</li>
+          <li><img class="icon-circle icon-circle--contain" src="img/MySQL.png" alt="" />MySQL</li>
         </ul>
+
+        <h3 class="skills__heading">Hard skills</h3>
+        <div class="skill-grid skill-grid--hard">
+          <article class="skill-card">
+            <h4 class="skill-card__title">Mobile and desktop</h4>
+            <ul class="tag-list">
+              <li>Kotlin</li>
+              <li>Jetpack Compose</li>
+              <li>VB.NET</li>
+              <li>C#</li>
+              <li>Java</li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <h4 class="skill-card__title">Web</h4>
+            <ul class="tag-list">
+              <li>ASP.NET Core</li>
+              <li>JavaScript</li>
+              <li>React.js</li>
+              <li>Node.js</li>
+              <li>PHP</li>
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>Bootstrap 5</li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <h4 class="skill-card__title">Data and architecture</h4>
+            <ul class="tag-list">
+              <li>MySQL</li>
+              <li>MongoDB</li>
+              <li>Apache Kafka</li>
+              <li>Microservices</li>
+              <li>WebSocket</li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <h4 class="skill-card__title">Tools and methods</h4>
+            <ul class="tag-list">
+              <li>Git and GitHub</li>
+              <li>SourceTree</li>
+              <li>Docker</li>
+              <li>Figma</li>
+              <li>Agile</li>
+              <li>Kanban</li>
+              <li>Microsoft Office</li>
+            </ul>
+          </article>
+        </div>
+
+        <h3 class="skills__heading">Soft skills</h3>
+        <div class="skill-grid skill-grid--soft">
+          <article class="skill-card">
+            <h4 class="skill-card__title">Leadership</h4>
+            <p>Led a student guitar production as Concert Master, and was promoted to IT Supervisor at Indomaret.</p>
+          </article>
+          <article class="skill-card">
+            <h4 class="skill-card__title">Communication</h4>
+            <p>Turn operational needs into software requirements. Proficient in English and Bahasa Indonesia.</p>
+          </article>
+          <article class="skill-card">
+            <h4 class="skill-card__title">Teamwork</h4>
+            <p>Worked with UI/UX designers on the kiosk redesign, and in project teams throughout my degree.</p>
+          </article>
+          <article class="skill-card">
+            <h4 class="skill-card__title">Problem solving</h4>
+            <p>Extend live kiosk services without breaking them, and tackled algorithm challenges in Shopee Code League 2022.</p>
+          </article>
+          <article class="skill-card">
+            <h4 class="skill-card__title">Adaptability</h4>
+            <p>Moved from web projects to VB.NET desktop systems, and now to Android with Kotlin.</p>
+          </article>
+          <article class="skill-card">
+            <h4 class="skill-card__title">Event planning</h4>
+            <p>Ran workshops, rehearsals and a full annual concert that sold 253 tickets.</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -240,7 +350,7 @@
           <a href="#home">home</a>
           <a href="#about">about me</a>
           <a href="#education">education</a>
-          <a href="#tools">tools</a>
+          <a href="#skills">skills</a>
           <a href="#social-media">social-media</a>
         </nav>
       </div>

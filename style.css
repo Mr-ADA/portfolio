@@ -8,7 +8,7 @@
   6. About me
   7. Info cards (experiences, education)
   8. Project card
-  9. Tools and social media
+  9. Skills and social media
   10. Footer
   11. Reveal animation
 
@@ -20,6 +20,7 @@
 :root {
   --color-accent: #b87954;
   --color-accent-light: #f2c7ad;
+  --color-tint: #fbeee6;
   --color-text: #000000;
   --color-surface: #ffffff;
 
@@ -85,6 +86,16 @@ ul {
   border-radius: 1rem;
   background-color: var(--color-accent-light);
   font-size: 0.9375rem;
+}
+
+.detail-list {
+  margin-bottom: 1.25rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.detail-list li {
+  margin-bottom: 0.5rem;
 }
 
 /* 4. Navbar */
@@ -227,6 +238,14 @@ ul {
     align-self: center;
     padding: 2rem 3rem 2rem 2rem;
   }
+
+  .info-card--text {
+    grid-template-columns: 1fr;
+  }
+
+  .info-card--text .info-card__body {
+    padding-inline: 3rem;
+  }
 }
 
 /* 8. Project card */
@@ -267,7 +286,7 @@ ul {
   font-weight: 600;
 }
 
-/* 9. Tools and social media */
+/* 9. Skills and social media */
 .icon-circle {
   width: var(--icon-size);
   height: var(--icon-size);
@@ -277,24 +296,66 @@ ul {
   object-fit: cover;
 }
 
-section#tools .container .tools-list .tool-item{
-  margin: 0 auto;
-}
-
 .icon-circle--contain {
   padding: 0.5rem;
   object-fit: contain;
 }
 
-.tool-list {
-  --icon-size: clamp(5.25rem, 3rem + 8vw, 13rem);
+.skills__heading {
+  margin: clamp(2rem, 4vw, 3.5rem) 0 1.25rem;
+  font-size: var(--text-subtitle);
+  font-weight: 700;
+  text-align: center;
+}
 
-  display: flex;
-  flex-wrap: wrap;
+.core-list {
+  --icon-size: clamp(4.5rem, 3.5rem + 4vw, 8rem);
+
+  display: grid;
+  grid-template-columns: repeat(2, auto);
   justify-content: center;
+  gap: 1.25rem clamp(1.5rem, 5vw, 4rem);
+  font-weight: 600;
+  text-align: center;
+}
+
+.core-list .icon-circle {
+  display: block;
+  margin: 0 auto 0.5rem;
+}
+
+.skill-grid {
+  display: grid;
   gap: 1rem;
-  max-width: 20rem;
+  max-width: 74rem;
   margin-inline: auto;
+}
+
+.skill-card {
+  padding: 1.25rem 1.5rem;
+  border: 3px solid var(--color-accent);
+  border-radius: 1.5rem;
+}
+
+.skill-card__title {
+  margin-bottom: 0.75rem;
+  color: var(--color-accent);
+  font-size: var(--text-subtitle);
+  font-weight: 700;
+}
+
+.skill-card p {
+  margin: 0;
+}
+
+/* Soft skills are tinted so the two groups read apart at a glance. */
+.skill-grid--soft .skill-card {
+  border-color: transparent;
+  background-color: var(--color-tint);
+}
+
+.skill-grid--soft .skill-card__title {
+  color: var(--color-text);
 }
 
 .social-list {
@@ -307,14 +368,24 @@ section#tools .container .tools-list .tool-item{
 }
 
 @media (min-width: 768px) {
-  .tool-list {
+  .core-list {
+    grid-template-columns: repeat(4, auto);
+  }
+
+  .skill-grid {
+    grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem;
-    max-width: calc(4 * var(--icon-size) + 3 * 1.5rem); /* four per row */
   }
 
   .social-list {
     grid-template-columns: repeat(4, auto);
     justify-content: space-evenly;
+  }
+}
+
+@media (min-width: 992px) {
+  .skill-grid--soft {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
