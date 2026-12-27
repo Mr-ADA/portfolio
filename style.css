@@ -124,6 +124,10 @@ table {
   border-spacing: 0;
 }
 
+*{
+  --primary: #ffffff;
+}
+
 html {
   scroll-snap-type: y mandatory;
 }
@@ -285,13 +289,15 @@ section#experiences .row .col .card {
   width: 90%;
   margin: 2% auto;
   padding: 0.2rem 2rem 2rem 1rem;
-  height: 38rem;
   overflow: hidden;
   background-color: transparent;
   border-radius: 6em;
   background-color: #ffffff;
   border: 3px solid #b87954;
   line-height: 2.5em;
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
 }
 
 section#experiences .col.p-1 {
@@ -373,10 +379,15 @@ section#education .row .col .card h3 {
 
 /* PROJECTS  */
 
+section#projects .row .col .card .row {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+}
+
 section#projects .row .col .card {
   width: 90%;
   margin: 2% auto;
-  height: 70em;
   overflow: hidden;
   padding: 0;
   background-color: transparent;
@@ -429,6 +440,16 @@ section#projects .col.p-1 {
 
 /* TOOLS */
 
+section#tools{
+  margin: 1rem auto;
+}
+
+section#tools .tools-list{
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  justify-content: first baseline;
+}
 section#tools div.container div.row:nth-child(2) {
   margin: 0 auto;
 }
@@ -449,10 +470,16 @@ section#tools .card {
   background-position: center;
 }
 
+section#tools .container .tools-list .tool-item{
+  margin: 0 auto;
+}
+
 section#tools .java {
+  background-position: auto;
   background-image: url(img/java.png);
 }
 section#tools .html {
+    background-position: auto;
   background-image: url(img/html.png);
 }
 section#tools .css {
@@ -464,11 +491,16 @@ section#tools .php {
 section#tools .js {
   background-image: url(img/js.png);
 }
-
-section#tools .react {
-  background-image: url(img/react.png);
+section#tools .vb {
+  background-image: url(img/VB.NET_Logo.png);
 }
-
+section#tools .csharp {
+  background-image: url(img/Csharp_Logo.png);
+}
+section#tools .mysql {
+  background-size: contain;
+  background-image: url(img/MySQL.png);
+}
 /* SOCIAL MEDIA */
 
 section#social-media {
