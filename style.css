@@ -1,568 +1,350 @@
-/* CSS RESET */
-html,
-body,
-div,
-span,
-applet,
-object,
-iframe,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p,
-blockquote,
-pre,
-a,
-abbr,
-acronym,
-address,
-big,
-cite,
-code,
-del,
-dfn,
-em,
-img,
-ins,
-kbd,
-q,
-s,
-samp,
-small,
-strike,
-strong,
-sub,
-sup,
-tt,
-var,
-b,
-u,
-i,
-center,
-dl,
-dt,
-dd,
-ol,
-ul,
-li,
-fieldset,
-form,
-label,
-legend,
-table,
-caption,
-tbody,
-tfoot,
-thead,
-tr,
-th,
-td,
-article,
-aside,
-canvas,
-details,
-embed,
-figure,
-figcaption,
-footer,
-header,
-hgroup,
-menu,
-nav,
-output,
-ruby,
-section,
-summary,
-time,
-mark,
-audio,
-video {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  font-size: 100%;
-  font: inherit;
-  vertical-align: baseline;
+/*
+  Contents
+  1. Variables
+  2. Base
+  3. Shared elements
+  4. Navbar
+  5. Jumbotron
+  6. About me
+  7. Info cards (experiences, education)
+  8. Project card
+  9. Tools and social media
+  10. Footer
+  11. Reveal animation
+
+  Styles are mobile first. Sizes scale with clamp(), and min-width queries
+  follow Bootstrap's breakpoints (md: 768px, lg: 992px).
+*/
+
+/* 1. Variables */
+:root {
+  --color-accent: #b87954;
+  --color-accent-light: #f2c7ad;
+  --color-text: #000000;
+  --color-surface: #ffffff;
+
+  --text-body: clamp(1rem, 0.9rem + 0.3vw, 1.25rem);
+  --text-lead: clamp(1.0625rem, 0.85rem + 0.7vw, 1.7rem);
+  --text-subtitle: clamp(1.125rem, 1rem + 0.4vw, 1.5rem);
+  --text-title: clamp(1.375rem, 1rem + 1.4vw, 2.5rem);
+
+  --section-gap: clamp(5rem, 16vw, 20rem);
+  --shadow-photo: 0.5rem 0.5rem 1rem rgba(0, 0, 0, 0.4);
 }
-/* HTML5 display-role reset for older browsers */
-article,
-aside,
-details,
-figcaption,
-figure,
-footer,
-header,
-hgroup,
-menu,
-nav,
-section {
-  display: block;
-}
+
+/* 2. Base */
 body {
-  line-height: 1;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: "Poppins", sans-serif;
+  font-size: var(--text-body);
 }
-ol,
+
+section {
+  margin-block: var(--section-gap);
+  scroll-margin-top: 1.25rem;
+}
+
 ul {
   list-style: none;
-}
-blockquote,
-q {
-  quotes: none;
-}
-blockquote:before,
-blockquote:after,
-q:before,
-q:after {
-  content: "";
-  content: none;
-}
-table {
-  border-collapse: collapse;
-  border-spacing: 0;
+  margin: 0;
+  padding: 0;
 }
 
-*{
-  --primary: #ffffff;
+/* Snapping only suits screens where a section fits in the viewport. */
+@media (min-width: 992px) {
+  html {
+    scroll-snap-type: y proximity;
+  }
+
+  section {
+    scroll-snap-align: center;
+  }
 }
 
-html {
-  scroll-snap-type: y mandatory;
+/* 3. Shared elements */
+.accent {
+  color: var(--color-accent);
 }
 
-/* MY STYLE */
-body {
-  background-color: #ffffff;
-  font-family: "Poppins", sans-serif;
-}
-
-.container {
-  padding: 1rem;
-}
-
-/* NAVBAR */
-
-#navbar a {
-  color: #000000;
-  background-color: transparent;
+.section-title {
+  margin-bottom: clamp(1.5rem, 3vw, 3rem);
+  font-size: clamp(1.625rem, 1.3rem + 0.8vw, 2.25rem);
   font-weight: 700;
-  text-decoration: none;
-  font-size: 1.5em;
-}
-
-nav#navbar div.container a:first-child:hover {
-  letter-spacing: 0.1em;
-  transition: 0.3s;
-  cursor: default;
-}
-nav#navbar div.container a:last-child:hover {
-  letter-spacing: 0.1em;
-  transition: 0.3s;
-  cursor: pointer;
-}
-
-#navbar .content-wrapper ul li a {
-  color: #000000;
-  background-color: transparent;
-  font-weight: 400;
-  text-decoration: none;
-  font-size: 1.1em;
-}
-
-nav#navbar .content-wrapper ul li a:hover {
-  color: #b87954;
-  cursor: pointer;
-}
-
-#navbar a span {
-  color: #b87954;
-}
-.navbar .content-wrapper {
-  border-radius: 1.18em;
-  background-color: #f2c7ad;
-  padding-left: 1rem;
-  padding-right: 1rem;
-}
-
-/* COMMON ELEMENTS */
-section div.card {
-  margin: 3.3rem;
-  padding: 2.9rem;
-  background-color: #f2c7ad;
-  border-radius: 1.18em;
-}
-section {
-  scroll-snap-align: center;
-  scroll-snap-stop: always;
-  scroll-margin-top: 20px;
-  margin-top: 20rem;
-  margin-bottom: 14rem;
-}
-
-section .row {
-  margin-top: 2.4rem;
-}
-
-section h1 {
-  font-weight: 700;
-  font-size: 2em;
-}
-/* JUMBOTRON */
-section#jumbotron .container .row .content-wrapper {
-  margin-top: 7.5rem;
-}
-
-section#jumbotron .container .row .content-wrapper h1:nth-child(1) {
-  color: #b87954;
-  font-size: 3.5em;
-  font-weight: 900;
-}
-
-section#jumbotron .container .row .content-wrapper h1 {
-  font-size: 3.5em;
-  font-weight: 900;
-}
-
-section#jumbotron .container .row .content-wrapper .card {
-  background-color: #f2c7ad;
-}
-
-section#jumbotron .container .row .content-wrapper p {
-  font-size: 1.7em;
-}
-
-section#jumbotron .container .row img {
-  border-radius: 50%;
-  box-shadow: 0.5rem 0.5rem 1rem rgba(0, 0, 0, 0.4);
-}
-
-section#jumbotron .container .row .content-wrapper {
   text-align: center;
 }
 
-/* JUMBOTRON */
-section#jumbotron {
-  margin-top: 3rem;
-  margin-bottom: 10rem;
-}
-
-/* ABOUT ME */
-
-section#about .container .col .card {
-  padding: 1.2rem;
-  background-color: #f2c7ad;
-  border-radius: 1.18rem;
-}
-
-section#about img {
-  width: 25rem;
-  height: 25rem;
-  box-shadow: 0.5rem 0.5rem 1rem rgba(0, 0, 0, 0.4);
-  border-radius: 5%;
-}
-
-section#about p {
-  font-weight: 400;
-  font-size: 1.85em;
-  line-height: 2rem;
-  text-align: justify;
-}
-
-section#about h3 {
-  font-weight: 400;
-  font-size: 2.8em;
-  text-align: center;
-}
-
-section#about span,
-section#education span,
-section#tools span,
-section#social-media span {
-  color: #b87954;
-}
-
-/* EXPERIENCES */
-
-section#experiences .row .col .card {
-  width: 90%;
-  margin: 2% auto;
-  padding: 0.2rem 2rem 2rem 1rem;
-  overflow: hidden;
-  background-color: transparent;
-  border-radius: 6em;
-  background-color: #ffffff;
-  border: 3px solid #b87954;
-  line-height: 2.5em;
+.tag-list {
   display: flex;
   flex-wrap: wrap;
-  flex-direction: column;
+  gap: 0.5rem;
 }
 
-section#experiences .col.p-1 {
-  padding: 0.5em !important;
+.tag-list li {
+  padding: 0.25rem 0.875rem;
+  border-radius: 1rem;
+  background-color: var(--color-accent-light);
+  font-size: 0.9375rem;
 }
-section#experiences img {
-  margin-top: -0.5rem;
-  width: 30rem;
-  height: 30rem;
+
+/* 4. Navbar */
+.site-nav__brand,
+.site-nav__resume {
+  color: var(--color-text);
+  font-size: clamp(1.125rem, 0.9rem + 0.6vw, 1.5rem);
+  font-weight: 700;
+  text-decoration: none;
+  transition: letter-spacing 0.3s;
+}
+
+.site-nav__brand:hover,
+.site-nav__resume:hover {
+  color: var(--color-text);
+  letter-spacing: 0.1em;
+}
+
+.site-nav__menu {
+  margin-top: 0.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 1.18rem;
+  background-color: var(--color-accent-light);
+}
+
+.site-nav .site-nav__menu .nav-link {
+  color: var(--color-text);
+}
+
+.site-nav .site-nav__menu .nav-link:hover {
+  color: var(--color-accent);
+}
+
+@media (min-width: 992px) {
+  .site-nav__menu {
+    margin-top: 0;
+    padding-block: 0;
+  }
+}
+
+/* 5. Jumbotron */
+.hero {
+  margin-top: 2rem;
+}
+
+.hero__photo {
+  width: min(70%, 28rem);
+  border-radius: 50%;
+  box-shadow: var(--shadow-photo);
+}
+
+.hero__title {
+  margin-top: 2rem;
+  font-size: clamp(2rem, 1.3rem + 2.4vw, 3.5rem);
+  font-weight: 900;
+}
+
+.hero__subtitle {
+  font-size: var(--text-lead);
+}
+
+/* 6. About me */
+.about__photo {
+  width: min(100%, 25rem);
+  border-radius: 5%;
+  box-shadow: var(--shadow-photo);
+}
+
+.about__role {
+  margin-bottom: 1rem;
+  font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.8rem);
+  font-weight: 400;
+  text-align: center;
+}
+
+.about p {
+  font-size: var(--text-lead);
+}
+
+@media (min-width: 992px) {
+  .about__role {
+    text-align: left;
+  }
+
+  .about p {
+    text-align: justify;
+  }
+}
+
+/* 7. Info cards (experiences, education) */
+.info-card {
+  display: grid;
+  max-width: 74rem;
+  margin: 0 auto 2rem;
+  overflow: hidden;
+  border: 3px solid var(--color-accent);
+  border-radius: 2rem;
+  background-color: var(--color-surface);
+}
+
+.info-card__image {
+  width: 100%;
+  height: 12rem;
   object-fit: cover;
 }
 
-section#experiences .row .col .card h2 {
-  font-weight: 800;
-  color: #b87954;
-  font-size: 2.5em;
-}
-
-section#experiences .row .col .card h4 {
-  font-weight: 600;
-  color: #000000;
-  font-size: 1.5em;
-}
-
-section#experiences .row .col .card p {
-  font-weight: 300;
-  color: #000000;
-  font-size: 1em;
-}
-
-/* EDUCATION */
-section#education .row .col .card {
-  width: 90%;
-  margin: 2% auto;
-  padding: 2rem;
-  height: 19rem;
-  overflow: hidden;
-  padding: 0;
-  background-color: transparent;
-  border-radius: 6em;
-  background-color: #ffffff;
-  border: 3px solid #b87954;
-  line-height: 2.5em;
-}
-
-section#education .col.p-1 {
-  padding: 0.5em !important;
-}
-section#education img {
-  margin-top: -8.5rem;
-  width: 30rem;
-  height: 31rem;
+.info-card__image--logo {
   object-fit: contain;
 }
 
-section#education .row .col .card h2 {
+.info-card__body {
+  padding: 1.5rem;
+}
+
+.info-card__title {
+  color: var(--color-accent);
+  font-size: var(--text-title);
   font-weight: 800;
-  color: #b87954;
-  font-size: 2.5em;
 }
 
-section#education .row .col .card h4 {
+.info-card__subtitle {
+  font-size: var(--text-subtitle);
   font-weight: 600;
-  color: #000000;
-  font-size: 1.5em;
 }
 
-section#education .row .col .card p {
-  font-weight: 300;
-  color: #000000;
-  font-size: 1em;
+@media (min-width: 768px) {
+  .info-card {
+    grid-template-columns: 2fr 3fr;
+    border-radius: 4rem;
+  }
+
+  /* Fill the card's height without the photo's own height stretching it. */
+  .info-card__image {
+    height: 100%;
+    min-height: 15rem;
+    contain: size;
+  }
+
+  .info-card__body {
+    align-self: center;
+    padding: 2rem 3rem 2rem 2rem;
+  }
 }
 
-section#education .row .col .card h3 {
-  font-weight: 600;
-  color: #000000;
-  font-size: 1em;
-}
-
-/* PROJECTS  */
-
-section#projects .row .col .card .row {
-  display: flex;
-  flex-wrap: wrap;
-  flex-direction: column;
-}
-
-section#projects .row .col .card {
-  width: 90%;
-  margin: 2% auto;
+/* 8. Project card */
+.project-card {
+  max-width: 74rem;
+  margin-inline: auto;
   overflow: hidden;
-  padding: 0;
-  background-color: transparent;
-  border-radius: 2em;
-  background-color: #ffffff;
-  border: 3px solid #b87954;
-  line-height: 2.5em;
+  border: 3px solid var(--color-accent);
+  border-radius: 2rem;
+  background-color: var(--color-surface);
+  text-align: center;
 }
 
-section#projects .row .card img {
+.project-card__title {
+  margin: 0;
+  padding: 1.25rem 1rem;
+  color: var(--color-accent);
+  font-size: var(--text-title);
+  font-weight: 800;
+}
+
+.project-card__image {
   width: 100%;
 }
 
-section#projects .row .card h1 {
-  display: inline-block;
-  margin-bottom: 2rem !important;
-  text-align: center;
-  font-weight: 800;
-  color: #b87954;
-  font-size: 2.5em;
+.project-card__body {
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  font-size: var(--text-lead);
 }
 
-section#projects .row .card h3 {
-  display: inline-block;
-  margin-top: 1rem !important;
-  text-align: center;
+.project-card__date {
+  color: var(--color-accent);
   font-weight: 500;
-  color: #b87954;
-  font-size: 1.5em;
 }
 
-section#projects .row .card p {
-  text-justify: distribute;
-  display: inline-block;
-  margin: 1.5rem !important;
-  text-align: center;
-  font-weight: 400;
-  font-size: 1.7em;
+.project-card__subtitle {
+  font-size: var(--text-subtitle);
+  font-weight: 600;
 }
 
-section#projects .row .card a,
-section#projects .row .card span {
-  font-weight: 400;
-  font-size: 1.7em;
-}
-
-section#projects .col.p-1 {
-  text-align: center;
-}
-
-/* TOOLS */
-
-section#tools{
-  margin: 1rem auto;
-}
-
-section#tools .tools-list{
-  display: flex;
-  flex-wrap: wrap;
-  flex-direction: row;
-  justify-content: first baseline;
-}
-section#tools div.container div.row:nth-child(2) {
-  margin: 0 auto;
-}
-section#tools img,
-section#tools div.card {
-  border-radius: 100%;
-  border: 0.25rem solid #b87954;
-}
-
-section#tools .card {
-  margin-left: 2em;
-  margin: 0 auto;
-  background-repeat: no-repeat;
-  background-size: cover;
-  width: 13rem;
-  height: 13rem;
-  background-color: #ffffff;
-  background-position: center;
+/* 9. Tools and social media */
+.icon-circle {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  border: 0.25rem solid var(--color-accent);
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  object-fit: cover;
 }
 
 section#tools .container .tools-list .tool-item{
   margin: 0 auto;
 }
 
-section#tools .java {
-  background-position: auto;
-  background-image: url(img/java.png);
-}
-section#tools .html {
-    background-position: auto;
-  background-image: url(img/html.png);
-}
-section#tools .css {
-  background-image: url(img/css.png);
-}
-section#tools .php {
-  background-image: url(img/php.png);
-}
-section#tools .js {
-  background-image: url(img/js.png);
-}
-section#tools .vb {
-  background-image: url(img/VB.NET_Logo.png);
-}
-section#tools .csharp {
-  background-image: url(img/Csharp_Logo.png);
-}
-section#tools .mysql {
-  background-size: contain;
-  background-image: url(img/MySQL.png);
-}
-/* SOCIAL MEDIA */
-
-section#social-media {
-  margin-bottom: 6rem;
+.icon-circle--contain {
+  padding: 0.5rem;
+  object-fit: contain;
 }
 
-section#social-media div.row div.card {
-  border: 0.25rem solid #b87954;
-}
-section#social-media .card {
-  margin: 0 auto;
-  background-repeat: no-repeat;
-  background-size: cover;
-  width: 15rem;
-  height: 15rem;
-  background-color: #ffffff;
-  border-radius: 50%;
+.tool-list {
+  --icon-size: clamp(5.25rem, 3rem + 8vw, 13rem);
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  max-width: 20rem;
+  margin-inline: auto;
 }
 
-section#social-media .instagram {
-  background-image: url(img/ig.jpg);
-}
-section#social-media .facebook {
-  background-image: url(img/fb.png);
-}
-section#social-media .linkedin {
-  background-image: url(img/linkedin.png);
-}
-section#social-media .github {
-  background-image: url(img/github.jpg);
+.social-list {
+  --icon-size: clamp(7rem, 4.5rem + 9vw, 15rem);
+
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: center;
+  gap: 1.5rem;
 }
 
-/* FOOTER */
-footer {
-  background-color: #f2c7ad;
-  box-sizing: border-box;
-  padding-top: 1rem;
+@media (min-width: 768px) {
+  .tool-list {
+    gap: 1.5rem;
+    max-width: calc(4 * var(--icon-size) + 3 * 1.5rem); /* four per row */
+  }
+
+  .social-list {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-evenly;
+  }
+}
+
+/* 10. Footer */
+.site-footer {
+  padding-block: 1rem;
+  background-color: var(--color-accent-light);
   text-align: center;
-  line-height: 2rem;
 }
 
-footer div.navbar {
-  margin: auto;
+.site-footer p {
+  margin-bottom: 0.5rem;
 }
 
-footer div.links a {
-  margin: 0.5rem;
+.site-footer__links a {
   display: inline-block;
+  padding: 0.25rem 0.5rem;
+  color: var(--color-text);
   text-decoration: none;
-  color: #000000;
 }
 
-footer div.links a:hover {
-  display: inline-block;
-  text-decoration: none;
-  color: #ffffff;
+.site-footer__links a:hover {
+  color: var(--color-surface);
 }
 
+/* 11. Reveal animation (toggled in script.js) */
 .hidden {
   opacity: 0;
   filter: blur(5px);
-  transform: translateY(30%);
+  transform: translateY(3rem);
   transition: all 0.5s;
 }
 
@@ -570,51 +352,9 @@ footer div.links a:hover {
   opacity: 1;
   filter: blur(0);
   transform: translateY(0);
-  transition: all 0.5s;
 }
 
-/* Media queries */
-
-/* Laptop */
-@media (max-width: 1366px) {
-  html {
-    font-size: 70%;
-  }
-
-  section#about p {
-    line-height: 120%;
-  }
-}
-
-/* Tablet */
-@media (max-width: 758px) {
-  html {
-    font-size: 50%;
-  }
-
-  section#jumbotron img,
-  section#tools div.card,
-  section#social-media div.card {
-    margin: 2rem auto;
-  }
-}
-
-/* Phones */
-@media (max-width: 450px) {
-  html {
-    font-size: 35%;
-  }
-}
-
-/* Smaller Screen Phones */
-
-@media (max-width: 360px) {
-  html {
-    font-size: 20%;
-  }
-}
-
-@media (prefers-reduced-motion) {
+@media (prefers-reduced-motion: reduce) {
   .hidden {
     transition: none;
   }
